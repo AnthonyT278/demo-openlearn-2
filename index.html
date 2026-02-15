@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saturday Kids Code | Holiday Coding Bootcamp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a192f; /* Dark Navy */
+            --secondary-dark: #112240; /* Lighter Navy for sections */
+            --accent-yellow: #ffd700; /* Fun, energetic Yellow */
+            --accent-gold: #fbc708;
+            --text-light: #e6f1ff;
+            --text-gray: #8892b0;
+            --code-green: #64b5f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            color: var(--accent-yellow);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* --- Layout Utilities --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .text-center { text-align: center; }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-yellow {
+            background-color: var(--accent-yellow);
+            color: var(--primary-dark);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-yellow:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+            margin-top: 20px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-yellow);
+            color: var(--primary-dark);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background-color: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 2rem;
+            color: var(--accent-yellow);
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .code-window {
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 25px 25px 0px var(--accent-yellow);
+            border: 2px solid var(--accent-gold);
+            position: relative;
+        }
+
+        .window-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dot { width: 15px; height: 15px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .code-content {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--text-light);
+        }
+
+        .keyword { color: #c678dd; }
+        .func { color: #61afef; }
+        .string { color: #98c379; }
+        .comment { color: var(--text-gray); font-style: italic; }
+
+        /* --- About / Vibe Section --- */
+        .vibe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background-color: var(--secondary-dark);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-yellow);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent-yellow);
+        }
+
+        /* --- Curriculum (The Bootcamp Info) --- */
+        .curriculum {
+            background-color: var(--secondary-dark);
+        }
+
+        .timetable {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .day-block {
+            display: flex;
+            align-items: center;
+            background-color: var(--primary-dark);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent-yellow);
+        }
+
+        .day-number {
+            background-color: var(--accent-yellow);
+            color: var(--primary-dark);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 30px;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .day-content h3 { margin-bottom: 10px; }
+        .day-content p { color: var(--text-gray); }
+
+        /* --- Pricing & Logistics --- */
+        .pricing {
+            text-align: center;
+        }
+
+        .price-card {
+            display: inline-block;
+            background: linear-gradient(180deg, var(--secondary-dark) 0%, var(--primary-dark) 100%);
+            padding: 40px;
+            border-radius: 25px;
+            border: 2px solid var(--accent-yellow);
+            margin-top: 30px;
+            width: 300px;
+        }
+
+        .price-amount {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin: 20px 0;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .check { color: var(--accent-yellow); margin-right: 15px; font-size: 1.2rem; }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #020c1b;
+            padding: 60px 0 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .socials {
+            margin: 30px 0;
+        }
+
+        .socials a {
+            font-size: 1.5rem;
+            margin: 0 15px;
+            color: var(--text-gray);
+        }
+
+        .socials a:hover { color: var(--accent-yellow); }
+
+        .copyright {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 50px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { margin: 0 auto 40px; }
+            .hero-content { padding-right: 0; }
+            .hero-visual { width: 90%; margin-bottom: 40px; }
+            
+            .nav-links {
+                display: none; /* Hidden by default on mobile */
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--secondary-dark);
+                padding: 20px 0;
+                text-align: center;
+            }
+
+            .nav-links.active { display: flex; }
+            .nav-links a { display: block; padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .mobile-menu-btn { display: block; }
+            
+            .day-block { flex-direction: column; text-align: center; }
+            .day-number { margin-right: 0; margin-bottom: 20px; }
+            .price-card { width: 90%; margin: 30px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="#" class="logo">
+                <!-- Simple CSS icon for robot -->
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                    <circle cx="12" cy="5" r="2"></circle>
+                    <path d="M12 7v4"></path>
+                    <line x1="8" y1="16" x2="8" y2="16"></line>
+                    <line x1="16" y1="16" x2="16" y2="16"></line>
+                </svg>
+                Saturday<span>Kids</span>Code
+            </a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">Why Us?</a>
+                <a href="#curriculum">The Plan</a>
+                <a href="#contact">Join Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Build Robots. <br> <span style="color:var(--accent-yellow)">Crush Bugs.</span><br> Have Fun.</h1>
+                <p>Holiday bootcamp for kids aged 6-14. No experience needed. Just bring your creativity and we'll teach them to code!</p>
+                <a href="#contact" class="btn btn-yellow">Book Your Spot Now</a>
+                <a href="#curriculum" class="btn btn-outline">See What We Do</a>
+            </div>
+            <div class="hero-visual">
+                <div class="code-window">
+                    <div class="window-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="code-content">
+                        <div><span class="comment">// Let's build something awesome!</span></div>
+                        <div><span class="keyword">let</span> heroName = <span class="string">"Young Coder"</span>;</div>
+                        <div><span class="keyword">const</span> skills = [<span class="string">"Python"</span>, <span class="string">"Robots"</span>, <span class="string">"Games"</span>];</div>
+                        <br>
+                        <div><span class="func">createAdventure</span>(heroName);</div>
+                        <div><span class="keyword">while</span> (funLevel < 100) {</div>
+                        <div style="padding-left: 20px;"> <span class="func">laugh</span>();</div>
+                        <div style="padding-left: 20px;"> <span class="func">learn</span>();</div>
+                        <div style="padding-left: 20px;"> <span class="func">repeat</span>();</div>
+                        <div>}</div>
+                    </div>
+                </div>
+                <!-- Decorative circles behind code -->
+                <div style="position:absolute; top:20%; right: -50px; width: 200px; height: 200px; background: var(--accent-yellow); filter: blur(100px); opacity: 0.2; border-radius: 50%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Vibe Section -->
+    <section id="about">
+        <div class="container text-center">
+            <h2>More Than Just Coding</h2>
+            <p style="color: var(--text-gray); margin-bottom: 50px;">We create a playground where technology meets creativity. Our bootcamp is designed to be energetic, hands-on, and full of laughs.</p>
+            
+            <div class="vibe-grid">
+                <div class="card">
+                    <div class="card-icon">🎮</div>
+                    <h3>Game-Based Learning</h3>
+                    <p style="margin-top:10px; color: var(--text-gray);">We don't use boring textbooks. Kids learn logic by creating their own video games and animations.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧩</div>
+                    <h3>Problem Solving</h3>
+                    <p style="margin-top:10px; color: var(--text-gray);">Develop critical thinking skills by debugging code and building solutions to fun challenges.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Team Collaborations</h3>
+                    <p style="margin-top:10px; color: var(--text-gray);">Pair programming exercises ensure kids make new friends while learning to work together.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum" class="curriculum">
+        <div class="container">
+            <div class="text-center">
+                <h2>The 5-Day Adventure</h2>
+                <p style="color: var(--text-gray);">A structured yet fun-packed schedule for the school holidays.</p>
+            </div>
+
+            <div class="timetable">
+                <!-- Day 1 -->
+                <div class="day-block">
+                    <div class="day-number">1</div>
+                    <div class="day-content">
+                        <h3>Day 1: Code the Robot</h3>
+                        <p>Introduction to block-based coding (Scratch/Blockly). Kids will program a robot to navigate mazes and complete tasks. No keyboard stress, just logic!</p>
+                        <span style="color: var(--accent-yellow); font-size: 0.9rem; font-weight:bold;">Ages 6-9</span>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="day-block">
+                    <div class="day-number">2</div>
+                    <div class="day-content">
+                        <h3>Day 2: Game Creator Studio</h3>
+                        <p>Dive deeper into coding logic. Students create their own platformer games, learning about loops, conditions, and game physics.</p>
+                        <span style="color: var(--accent-yellow); font-size: 0.9rem; font-weight:bold;">Ages 8-11</span>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="day-block">
+                    <div class="day-number">3</div>
+                    <div class="day-content">
+                        <h3>Day 3: Web Wizards</h3>
+                        <p>Learn HTML & CSS to build real websites. Kids will design their own virtual worlds, portfolios, or fan pages for their favorite hobbies.</p>
+                        <span style="color: var(--accent-yellow); font-size: 0.9rem; font-weight:bold;">Ages 10-14</span>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="day-block">
+                    <div class="day-number">4</div>
+                    <div class="day-content">
+                        <h3>Day 4: Python Playdate</h3>
+                        <p>Transition to real text-based coding with Python. We use simple, readable language to create chatbots, math tools, and mini-programs.</p>
+                        <span style="color: var(--accent-yellow); font-size: 0.9rem; font-weight:bold;">Ages 10-14</span>
+                    </div>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="day-block" style="border-left: 5px solid var(--accent-gold); border-radius: 15px; background: rgba(255,215,0,0.05);">
+                    <div class="day-number">5</div>
+                    <div class="day-content">
+                        <h3>Day 5: Showcase & Demo Day!</h3>
+                        <p>Parents come for the final hour! Kids present their projects, show off their games, and receive "Junior Developer" certificates.</p>
+                        <span style="color: var(--accent-yellow); font-size: 0.9rem; font-weight:bold;">All Ages</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing / Contact Section -->
+    <section id="contact" class="container pricing">
+        <div class="text-center">
+            <h2>Ready for the Adventure?</h2>
+            <p style="color: var(--text-gray); margin-top: 20px;">Spots are limited to 15 kids per session for personalized attention.</p>
+            
+            <div class="price-card">
+                <h3>Bootcamp</h3>
+                <div class="price-amount">R100</div>
+                <p style="color: var(--text-gray);">Includes all materials, coding swag (t-shirt/stickers), and lunch snacks.</p>
+                <ul class="features-list">
+                    <li><span class="check">✔</span> Experienced Certified Instructors</li>
+                    <li><span class="check">✔</span> 1:5 Student-to-Instructor Ratio</li>
+                    <li><span class="check">✔</span> Certificate of Completion</li>
+                    <li><span class="check">✔</span> Code Portfolio on GitHub</li>
+                </ul>
+                <a href="#" class="btn btn-yellow" style="width: 100%;">Register </a>
+            </div>
+            
+            <div style="margin-top: 50px; display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+                <div style="text-align: center;">
+                    <h4 style="color: var(--accent-yellow);">When:</h4>
+                    <p style="color: var(--text-gray);">Monday - Friday<br>9:00 AM - 3:30 PM</p>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: var(--accent-yellow);">Where:</h4>
+                    <p style="color: var(--text-gray);">TechHub Community Center<br>123 Innovation Drive</p>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: var(--accent-yellow);">Contact:</h4>
+                    <p style="color: var(--text-gray);">open@learncode.com<br>000 123 4 567</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">Saturday<span>Kids</span>Code</a>
+            <div class="socials">
+                <a href="#" title="Instagram">📸</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="Facebook">📘</a>
+            </div>
+            <p class="copyright">&copy; 2026 Saturday Kids Code. All Rights Reserved. Empowering the next generation of creators.</p>
+        </div>
+    </footer>
+
+    <!-- Simple Scripts for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Close mobile menu if open
+                const navLinks = document.getElementById('navLinks');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Simple console log for the "Dev Vibe"
+        console.log("%c Saturday Kids Code - Ready to Launch! ", "background: #0a192f; color: #ffd700; font-size: 20px; padding: 10px;");
+    </script>
+</body>
+</html>
